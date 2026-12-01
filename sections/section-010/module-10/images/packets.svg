@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" width="840" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">A file split into packets</title>
+  <desc id="desc">The host bridge splits a file into three packets. Each packet has a header with from bridge and to scout, and a payload with one part of the file. The packets travel over the network to the host scout, which puts the parts back together.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="20" y="70" width="150" height="110" rx="8"/>
+  <text class="code strong" x="95" y="100" text-anchor="middle">bridge</text>
+  <text x="95" y="125" text-anchor="middle">sending host</text>
+  <rect class="ok" x="45" y="140" width="100" height="26" rx="4"/>
+  <text class="code" x="95" y="158" text-anchor="middle">file 1 2 3</text>
+
+  <rect class="box" x="670" y="70" width="150" height="110" rx="8"/>
+  <text class="code strong" x="745" y="100" text-anchor="middle">scout</text>
+  <text x="745" y="125" text-anchor="middle">receiving host</text>
+  <rect class="ok" x="695" y="140" width="100" height="26" rx="4"/>
+  <text class="code" x="745" y="158" text-anchor="middle">file 1 2 3</text>
+
+  <text class="label" x="420" y="30" text-anchor="middle">the network carries each packet on its own</text>
+  <g>
+    <rect class="ask" x="230" y="50" width="120" height="44" rx="4"/>
+    <text class="code" x="290" y="68" text-anchor="middle">bridge → scout</text>
+    <rect class="ok" x="350" y="50" width="60" height="44" rx="4"/>
+    <text class="code" x="380" y="77" text-anchor="middle">1</text>
+  </g>
+  <g>
+    <rect class="ask" x="330" y="110" width="120" height="44" rx="4"/>
+    <text class="code" x="390" y="128" text-anchor="middle">bridge → scout</text>
+    <rect class="ok" x="450" y="110" width="60" height="44" rx="4"/>
+    <text class="code" x="480" y="137" text-anchor="middle">2</text>
+  </g>
+  <g>
+    <rect class="ask" x="430" y="170" width="120" height="44" rx="4"/>
+    <text class="code" x="490" y="188" text-anchor="middle">bridge → scout</text>
+    <rect class="ok" x="550" y="170" width="60" height="44" rx="4"/>
+    <text class="code" x="580" y="197" text-anchor="middle">3</text>
+  </g>
+  <path class="line" d="M172 125 H225" marker-end="url(#arrow)"/>
+  <path class="line" d="M615 125 H665" marker-end="url(#arrow)"/>
+  <text class="label" x="20" y="245">Yellow: the header with the sender and the receiver. Green: the payload, one piece of the data.</text>
+</svg>

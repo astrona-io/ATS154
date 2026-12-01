@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 230" width="840" height="230" role="img" aria-labelledby="title desc">
+  <title id="title">Bringing an interface up</title>
+  <desc id="desc">Before: lab1 shows state DOWN and the flags BROADCAST and NOARP. The command sudo ip link set lab1 up switches it on. After: lab1 shows state UNKNOWN and the flags BROADCAST, NOARP, UP and LOWER_UP. The command sudo ip link set lab1 down switches it off again.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="bad" x="20" y="50" width="300" height="100" rx="8"/>
+  <text class="code strong" x="40" y="80">lab1</text>
+  <text class="code" x="40" y="105">state DOWN</text>
+  <text class="code" x="40" y="130">&lt;BROADCAST,NOARP&gt;</text>
+  <rect class="ok" x="520" y="50" width="300" height="100" rx="8"/>
+  <text class="code strong" x="540" y="80">lab1</text>
+  <text class="code" x="540" y="105">state UNKNOWN</text>
+  <text class="code" x="540" y="130">&lt;BROADCAST,NOARP,UP,LOWER_UP&gt;</text>
+  <path class="line" d="M325 85 H515" marker-end="url(#arrow)"/>
+  <text class="code" x="420" y="75" text-anchor="middle">sudo ip link set lab1 up</text>
+  <path class="line" d="M515 125 H325" marker-end="url(#arrow)"/>
+  <text class="code" x="420" y="145" text-anchor="middle">sudo ip link set lab1 down</text>
+  <text class="label" x="20" y="195">A dummy interface reports state UNKNOWN when it is on. The UP and LOWER_UP flags show that it works.</text>
+</svg>

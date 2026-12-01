@@ -1,0 +1,62 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-154-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM with iproute2. The image reference below is the
+  # only place to change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: link-state
+    description: "The interface sensor0 is switched on: its flags include UP"
+    type: file
+    source: vm/validate-link-state.sh
+    points: 1
+  - name: mac-report
+    description: "report.txt in the workspace has a mac= line with the MAC address of sensor0"
+    type: file
+    source: vm/validate-mac-report.sh
+    points: 1
+  - name: address-report
+    description: "report.txt in the workspace has an ipv4= line with the IPv4 address of sensor0"
+    type: file
+    source: vm/validate-address-report.sh
+    points: 1
+  - name: default-interface
+    description: "report.txt in the workspace has a default= line with the interface of the default route"
+    type: file
+    source: vm/validate-default-interface.sh
+    points: 1

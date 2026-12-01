@@ -1,0 +1,233 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats154-final
+course_id: ATS154
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats154-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the loopback interface.
+  source_readings:
+  - sections/section-010/module-10/course-010-hosts-and-packets.md
+  prompt: A program sends data to `127.0.0.1`. Where does the data go?
+  options:
+  - id: a
+    text: To the default gateway.
+    explanation: The gateway gets packets for other networks; `127.0.0.1` never leaves the host.
+  - id: b
+    text: Back to the same host, through the loopback interface `lo`.
+    explanation: Correct. Loopback traffic never reaches a network card.
+  - id: c
+    text: To every host on the LAN.
+    explanation: That would be a broadcast, not loopback.
+  - id: d
+    text: To the nearest DNS server.
+    explanation: DNS has nothing to do with the loopback address.
+  correct_option: b
+  explanation: '`127.0.0.1` is the loopback address of the host itself.'
+- id: ats154-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe what a default gateway does.
+  source_readings:
+  - sections/section-010/module-10/course-020-lan-wan-and-the-internet.md
+  prompt: A host must send a packet to a host on another network. Where does it send the packet first?
+  options:
+  - id: a
+    text: To its default gateway, the router named in the default route.
+    explanation: Correct. The router passes the packet towards the other network.
+  - id: b
+    text: Directly to the receiver, using the receiver's MAC address.
+    explanation: MAC addresses work only on the local network.
+  - id: c
+    text: To the loopback interface.
+    explanation: Loopback never leaves the host.
+  - id: d
+    text: To a switch, which picks the route across the internet.
+    explanation: Switches deliver inside one LAN; routers pick the route between networks.
+  correct_option: a
+  explanation: Packets for other networks go to the default gateway.
+- id: ats154-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Diagnose a connection with no listener.
+  source_readings:
+  - sections/section-010/module-10/course-030-clients-and-servers.md
+  prompt: '`curl http://127.0.0.1:9090/` prints `Couldn''t connect to server`, while `ping -c 1 127.0.0.1` works. What is the most likely cause?'
+  options:
+  - id: a
+    text: The loopback interface is down.
+    explanation: '`ping` to `127.0.0.1` works, so loopback is up.'
+  - id: b
+    text: The host has no default gateway.
+    explanation: Loopback traffic does not use the gateway.
+  - id: c
+    text: No server listens on port 9090.
+    explanation: Correct. Check the listening ports with `ss -tln`.
+  - id: d
+    text: '`curl` cannot talk to IP addresses, only to names.'
+    explanation: '`curl` accepts IP addresses.'
+  correct_option: c
+  explanation: 'The host answers, so the problem is on the transport layer: nothing listens on that port.'
+- id: ats154-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Place protocols in TCP/IP layers.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-four-layers.md
+  prompt: Which pair puts both protocols in the correct layer?
+  options:
+  - id: a
+    text: 'HTTP: transport. UDP: application.'
+    explanation: HTTP is application, UDP is transport.
+  - id: b
+    text: 'IP: link. Ethernet: internet.'
+    explanation: IP is internet, Ethernet is link.
+  - id: c
+    text: 'ICMP: transport. DNS: internet.'
+    explanation: ICMP is internet, DNS is application.
+  - id: d
+    text: 'DNS: application. TCP: transport.'
+    explanation: Correct.
+  correct_option: d
+  explanation: 'Link: Ethernet, Wi-Fi. Internet: IP, ICMP. Transport: TCP, UDP. Application: HTTP, DNS, SSH.'
+- id: ats154-final-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Match OSI layer numbers to the TCP/IP model.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-four-layers.md
+  prompt: An Ingress controller is called a "layer 7" proxy. What can it read that a layer 4 load balancer cannot?
+  options:
+  - id: a
+    text: The source IP address.
+    explanation: Layer 4 devices see IP addresses too.
+  - id: b
+    text: The HTTP request, such as its host name and path.
+    explanation: Correct. Layer 7 is the application layer.
+  - id: c
+    text: The destination port.
+    explanation: Ports are layer 4 information.
+  - id: d
+    text: Nothing; layer 7 is the same as layer 4.
+    explanation: They are different layers with different information.
+  correct_option: b
+  explanation: Layer 7 is the application layer, so a layer 7 proxy reads the HTTP request.
+- id: ats154-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Label the headers of a frame.
+  source_readings:
+  - sections/section-010/module-20/course-020-encapsulation.md
+  prompt: Which header holds the destination port of a web request?
+  options:
+  - id: a
+    text: The Ethernet header.
+    explanation: It holds MAC addresses.
+  - id: b
+    text: The IP header.
+    explanation: It holds IP addresses and the TTL.
+  - id: c
+    text: The TCP header.
+    explanation: Correct. Ports belong to the transport layer.
+  - id: d
+    text: The Ethernet trailer.
+    explanation: It holds a checksum.
+  correct_option: c
+  explanation: Ports are in the TCP or UDP header.
+- id: ats154-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read tcpdump output.
+  source_readings:
+  - sections/section-010/module-20/course-030-layers-on-your-machine.md
+  prompt: '`tcpdump` prints `IP 127.0.0.1.51960 > 127.0.0.1.8080: Flags [S]`. What is `8080`?'
+  options:
+  - id: a
+    text: The destination port.
+    explanation: Correct. The number after the last dot of the receiver is its port.
+  - id: b
+    text: The fifth part of the IP address.
+    explanation: IPv4 addresses have four parts; tcpdump adds the port after a dot.
+  - id: c
+    text: The packet number.
+    explanation: tcpdump does not number packets this way.
+  - id: d
+    text: The TTL of the packet.
+    explanation: The TTL is shown only with `-v`.
+  correct_option: a
+  explanation: tcpdump writes address.port; `8080` is the port of the web server.
+- id: ats154-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Bring an interface up.
+  source_readings:
+  - sections/section-010/module-30/course-010-interfaces-and-link-state.md
+  prompt: Which command switches on the interface `lab1`?
+  options:
+  - id: a
+    text: '`ip addr add lab1`'
+    explanation: That syntax is wrong, and adding an address does not switch the interface on.
+  - id: b
+    text: '`sudo ip link set lab1 down`'
+    explanation: That switches it off.
+  - id: c
+    text: '`ip link show lab1`'
+    explanation: That only reads.
+  - id: d
+    text: '`sudo ip link set lab1 up`'
+    explanation: Correct. Changing an interface needs `sudo`.
+  correct_option: d
+  explanation: '`sudo ip link set <name> up` switches an interface on until the next reboot.'
+- id: ats154-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a MAC address from an IP address.
+  source_readings:
+  - sections/section-010/module-30/course-020-mac-and-ip-addresses.md
+  prompt: A packet crosses a router. Which address of the original sender does the next network still see in the packet?
+  options:
+  - id: a
+    text: Its IP address, unless a NAT router rewrites it.
+    explanation: Correct. The IP header stays end to end.
+  - id: b
+    text: Its MAC address.
+    explanation: The router builds a new Ethernet header with its own MAC address.
+  - id: c
+    text: Both its MAC and its IP address.
+    explanation: The MAC address is replaced at each hop.
+  - id: d
+    text: Neither.
+    explanation: The IP address stays.
+  correct_option: a
+  explanation: MAC addresses are local to one link; IP addresses stay the same across routers unless NAT changes them.
+- id: ats154-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find the interface of the default route.
+  source_readings:
+  - sections/section-010/module-30/course-020-mac-and-ip-addresses.md
+  prompt: Which command prints the name of the interface a host uses to reach other networks?
+  options:
+  - id: a
+    text: '`ip -br link`'
+    explanation: It lists every interface but does not say which one the default route uses.
+  - id: b
+    text: '`ip route show default`'
+    explanation: Correct. The word after `dev` names the interface.
+  - id: c
+    text: '`ss -tln`'
+    explanation: It lists listening sockets.
+  - id: d
+    text: '`curl -v`'
+    explanation: It shows an HTTP conversation.
+  correct_option: b
+  explanation: The default route names its interface after `dev`.
