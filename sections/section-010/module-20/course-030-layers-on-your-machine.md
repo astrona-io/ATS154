@@ -30,7 +30,7 @@ lo               UNKNOWN        127.0.0.1/8 ::1/128
 enp0s1           UP             10.0.2.15/24 metric 100 fe80::5054:ff:fe12:3456/64
 ```
 
-The loopback interface has `127.0.0.1`, and the network card has `10.0.2.15`. The number after the slash is the prefix length, which says how large the local network is, and the addresses with colons are IPv6 addresses. This page only needs that IP addresses live on interfaces, one layer above the MAC addresses.
+The loopback interface has `127.0.0.1`, and the network card has `10.0.2.15`. The number after the slash is the prefix length, which says how large the local network is, and the addresses with colons are IPv6 addresses. What matters here: IP addresses live on interfaces, one layer above the MAC addresses.
 
 ## The transport layer: `ss`
 
