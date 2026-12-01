@@ -37,7 +37,7 @@ An older model, the OSI model, has seven layers. Nobody builds networks from it 
 The OSI model also has a physical layer 1 (the cable and the signals on it) and layers 5 and 6, which the TCP/IP model puts into the application layer. When someone says "a layer 4 problem", they mean a problem with TCP, UDP or ports.
 
 > [!TIP]
-> **Why this matters for cloud native:** Kubernetes and cloud providers describe their parts by layer. A layer 4 load balancer, such as a Kubernetes Service, forwards connections by IP address and port. A layer 7 proxy, such as an Ingress or Gateway controller, reads the HTTP request and routes by host name and path. Knowing the layer tells you what each part can see.
+> **Why this matters for Cloud Native:** Kubernetes and cloud providers describe their parts by layer. A layer 4 load balancer, such as a Kubernetes Service, forwards connections by IP address and port. A layer 7 proxy, such as an Ingress or Gateway controller, reads the HTTP request and routes by host name and path. Knowing the layer tells you what each part can see.
 
 You now know the four layers and what each one does. The next page shows how the layers work together on one packet.
 

@@ -90,7 +90,7 @@ Older guides use `ifconfig` from the `net-tools` package for the same job. Ubunt
 > On Fedora and RHEL, `ip link` works the same way. Persistent settings there are managed by NetworkManager, with `nmcli connection up <name>` and `nmcli connection down <name>`, instead of netplan.
 
 > [!TIP]
-> **Why this matters for cloud native:** every container and every Kubernetes pod has its own set of interfaces: a loopback interface and usually one interface called `eth0`. Running `ip link` inside a pod is one of the first checks when a pod has no network.
+> **Why this matters for Cloud Native:** every container and every Kubernetes pod has its own set of interfaces: a loopback interface and usually one interface called `eth0`. Running `ip link` inside a pod is one of the first checks when a pod has no network.
 
 You now know how to list the interfaces of a host, how to read their state and flags, and how to switch an interface on and off. The next page reads the addresses each interface has.
 

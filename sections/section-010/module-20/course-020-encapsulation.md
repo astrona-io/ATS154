@@ -46,7 +46,7 @@ To label a packet, read it from the outside in. The outermost header belongs to 
 The knowledge check at the end of this module asks you to label packets this way.
 
 > [!TIP]
-> **Why this matters for cloud native:** container networks add one more layer of wrapping. An overlay network, such as VXLAN in many Kubernetes networks, puts a whole frame from one pod inside a UDP packet between two nodes. The extra headers make each packet bigger, which is why overlay networks often lower the largest packet size (the MTU) on pod interfaces.
+> **Why this matters for Cloud Native:** container networks add one more layer of wrapping. An overlay network, such as VXLAN in many Kubernetes networks, puts a whole frame from one pod inside a UDP packet between two nodes. The extra headers make each packet bigger, which is why overlay networks often lower the largest packet size (the MTU) on pod interfaces.
 
 You now know that each layer adds a header, and that the receiver removes them in reverse order. The next page shows these layers with real tools on your playground.
 

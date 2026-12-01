@@ -57,7 +57,7 @@ The error says that the host answered, but no server listens on that port. Both 
 > On Fedora and RHEL, `curl` and `ss` are installed by default and print the same output. The package that provides `ss` is called `iproute` there.
 
 > [!TIP]
-> **Why this matters for cloud native:** a container or a Kubernetes pod is usually a server that listens on a port, and other pods are its clients. When an application "does not answer", the first questions are always the same: is the server listening, on which address, and on which port?
+> **Why this matters for Cloud Native:** a container or a Kubernetes pod is usually a server that listens on a port, and other pods are its clients. When an application "does not answer", the first questions are always the same: is the server listening, on which address, and on which port?
 
 You now know the basic picture: hosts joined by networks, data in packets, and two programs in the roles of client and server, found by address and port. The next module explains what happens to a request on its way through the layers of the network.
 

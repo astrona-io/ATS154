@@ -88,7 +88,7 @@ Every command on this page only reads; none of them changes the host.
 > On Fedora and RHEL, `ip addr` and `ip route` print the same fields. `nmcli device show <name>` prints the same addresses in the format of NetworkManager.
 
 > [!TIP]
-> **Why this matters for cloud native:** a Kubernetes pod gets a new IP address and a new MAC address each time it starts. That is why Kubernetes Services and DNS names, not pod addresses, are the stable way to reach an application.
+> **Why this matters for Cloud Native:** a Kubernetes pod gets a new IP address and a new MAC address each time it starts. That is why Kubernetes Services and DNS names, not pod addresses, are the stable way to reach an application.
 
 You now know how to read the MAC address and the IP addresses of an interface, why a host needs both, and how to find the interface of the default route. The lab that follows asks you to do all of this on a new interface.
 
