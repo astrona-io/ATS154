@@ -13,6 +13,6 @@ Key facts to remember:
 - Link: MAC address, frame. Internet: IP address, packet. Transport: port, segment. Application: the request.
 - Layer 3 means IP; layer 4 means TCP and UDP; layer 7 means the application protocol.
 - The outermost header belongs to the lowest layer.
-- MAC addresses change at each router; IP addresses stay the same end to end, unless a NAT router rewrites them, as a later course shows.
+- MAC addresses change at each router; IP addresses stay the same end to end, unless a NAT (Network Address Translation) router rewrites them.
 
 <!-- astrona:playground:destroy -->

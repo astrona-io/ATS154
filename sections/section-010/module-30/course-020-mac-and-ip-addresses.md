@@ -36,7 +36,7 @@ Read it line by line:
 
 - The first line is the same as in `ip link`: index, name, flags and state.
 - `link/ether 02:00:00:00:01:54` is the MAC address.
-- `inet 192.168.154.10/24` is an IPv4 address. The `/24` after it is the prefix length, which says how large the local network is; the course on IP addressing explains it. When you report the address alone, leave out the `/24`.
+- `inet 192.168.154.10/24` is an IPv4 address. The `/24` after it is the prefix length, which says how many of the leading bits name the local network; `/24` means the first three numbers. When you report the address alone, leave out the `/24`.
 - `inet6 fe80::ff:fe00:154/64` is an IPv6 address. Addresses that start with `fe80:` are link-local: Linux creates them by itself and they work only on the local link.
 - `valid_lft forever` means the address does not expire. An address that the host received from the network shows a time in seconds instead.
 
@@ -48,7 +48,7 @@ An IP address belongs to the internet layer. An IPv4 address is 32 bits long, wr
 
 ![Diagram: the MAC address belongs to the link layer, is fixed by the card and is used by switches on the local network; the IP address belongs to the internet layer, is given by the network and is used by routers across networks](images/mac-vs-ip.svg)
 
-A host needs both. The IP address says which host the packet is finally for, wherever it is. The MAC address says which interface on this local network should receive the frame next: the receiver itself, or the router on the way. A protocol called ARP finds the MAC address that belongs to an IP address on the local network; a later course shows it.
+A host needs both. The IP address says which host the packet is finally for, wherever it is. The MAC address says which interface on this local network should receive the frame next: the receiver itself, or the router on the way. A protocol called ARP (the Address Resolution Protocol) finds the MAC address that belongs to an IP address on the local network.
 
 | | MAC address | IP address |
 | --- | --- | --- |

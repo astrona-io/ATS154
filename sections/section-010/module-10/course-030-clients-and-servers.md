@@ -27,7 +27,7 @@ State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
 LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*
 ```
 
-This output was shortened to the line of the web server. Your playground also lists other servers, such as the SSH server on port 22 that you logged in through. The line says: something is listening on `127.0.0.1:8080`. Port 8080 is a common choice for a test web server. A later course explains ports and TCP in detail.
+This output was shortened to the line of the web server. Your playground also lists other servers, such as the SSH server on port 22 that you logged in through. The line says: something is listening on `127.0.0.1:8080`. Port 8080 is a common choice for a test web server. A port is a number that names one service on a host.
 
 ## Send a request
 

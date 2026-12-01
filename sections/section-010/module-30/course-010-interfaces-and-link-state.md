@@ -31,7 +31,7 @@ Linux names each interface by its kind and place:
 
 Two parts of the line tell you whether an interface can carry traffic.
 
-The flags in angle brackets show what the administrator asked for and what the hardware reports. `UP` means the interface was switched on. `LOWER_UP` means the layer below works, for a network card that a cable or a virtual link is connected. `BROADCAST` and `MULTICAST` say which kinds of sending the interface supports; `NOARP` and `LOOPBACK` are explained in later courses.
+The flags in angle brackets show what the administrator asked for and what the hardware reports. `UP` means the interface was switched on. `LOWER_UP` means the layer below works, for a network card that a cable or a virtual link is connected. `BROADCAST` and `MULTICAST` say which kinds of sending the interface supports; `LOOPBACK` marks the loopback interface, and `NOARP` means the interface does not use ARP (the Address Resolution Protocol, which finds the MAC address of an IP address).
 
 The state column is what the kernel concludes. `UP` means the interface is ready to carry traffic. `DOWN` means it is switched off or has no link. `UNKNOWN` means the driver does not report a link state; loopback and dummy interfaces always show `UNKNOWN` when they are switched on. For these interfaces, read the flags: `UP,LOWER_UP` means they work.
 
@@ -79,7 +79,7 @@ The flags now include `UP` and `LOWER_UP`. To undo the change, switch it off aga
 sudo ip link set lab1 down
 ```
 
-A change made with `ip link set` lasts until the next reboot. To keep a setting across reboots, Ubuntu uses netplan files in `/etc/netplan/`; later courses use them.
+A change made with `ip link set` lasts until the next reboot. To keep a setting across reboots, Ubuntu uses netplan files in `/etc/netplan/`.
 
 > [!WARNING]
 > Never switch off the network card you are connected through, such as `enp0s1` on the playground. Your SSH session uses it, so the session freezes and you cannot switch it on again from that session. Practise on `lab0` and `lab1` only.
