@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats154-010-03
+course_id: ATS154
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Your Machine On The Network
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats154-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List interfaces with ip link.
+  source_readings:
+  - sections/section-010/module-30/course-010-interfaces-and-link-state.md
+  prompt: Which command lists every network interface of a Linux host with its state and MAC address, one line each?
+  options:
+  - id: a
+    text: '`ip -br route`'
+    explanation: '`ip route` prints routes, not interfaces.'
+  - id: b
+    text: '`ip -br link`'
+    explanation: 'Correct. `-br` prints one short line per interface: name, state, MAC address and flags.'
+  - id: c
+    text: '`ss -tln`'
+    explanation: '`ss` lists sockets of the transport layer.'
+  - id: d
+    text: '`ping -c 1 127.0.0.1`'
+    explanation: '`ping` tests reachability; it lists no interfaces.'
+  correct_option: b
+  explanation: '`ip link` lists interfaces; `-br` gives the short form.'
+- id: ats154-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the flags of an interface.
+  source_readings:
+  - sections/section-010/module-30/course-010-interfaces-and-link-state.md
+  prompt: '`ip -br link` prints `lab1  DOWN  02:00:00:00:02:54 <BROADCAST,NOARP>`. What does the line tell you?'
+  options:
+  - id: a
+    text: 'lab1 is switched off: its flags have no `UP`.'
+    explanation: Correct. Without the `UP` flag, the interface was not switched on.
+  - id: b
+    text: lab1 is on, but its cable is unplugged.
+    explanation: An interface that is on shows `UP` in its flags; this one does not.
+  - id: c
+    text: lab1 has the IP address 02:00:00:00:02:54.
+    explanation: 'That is a MAC address: six pairs of hexadecimal digits.'
+  - id: d
+    text: lab1 is the loopback interface.
+    explanation: The loopback interface is `lo` and has the `LOOPBACK` flag.
+  correct_option: a
+  explanation: The `UP` flag shows an interface was switched on; `LOWER_UP` shows the link below works.
+- id: ats154-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Interpret the UNKNOWN state.
+  source_readings:
+  - sections/section-010/module-30/course-010-interfaces-and-link-state.md
+  prompt: After `sudo ip link set lab0 up`, a dummy interface shows the state `UNKNOWN` and the flags `<BROADCAST,NOARP,UP,LOWER_UP>`. What is true?
+  options:
+  - id: a
+    text: The command failed, and lab0 is still off.
+    explanation: The `UP` flag shows the command worked.
+  - id: b
+    text: lab0 has no MAC address.
+    explanation: The state has nothing to do with the MAC address.
+  - id: c
+    text: 'lab0 works: dummy and loopback interfaces report no link state, so the kernel shows UNKNOWN.'
+    explanation: Correct. Read the `UP` and `LOWER_UP` flags for these interfaces.
+  - id: d
+    text: lab0 needs a reboot before it works.
+    explanation: '`ip link set` takes effect at once.'
+  correct_option: c
+  explanation: '`UNKNOWN` is normal for interfaces whose driver reports no link state; the flags show they work.'
+- id: ats154-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Change an interface with sudo.
+  source_readings:
+  - sections/section-010/module-30/course-010-interfaces-and-link-state.md
+  prompt: 'You run `ip link set lab1 up` as a normal user and get `RTNETLINK answers: Operation not permitted`. What is the fix?'
+  options:
+  - id: a
+    text: Run `ip link set lab1 on`.
+    explanation: '`on` is not a valid word; the command takes `up` or `down`.'
+  - id: b
+    text: Reboot the host.
+    explanation: A reboot does not give you the right to change interfaces.
+  - id: c
+    text: Use `ip addr` instead of `ip link`.
+    explanation: '`ip addr add` needs administrator rights too, and it does not switch the interface on.'
+  - id: d
+    text: Run the same command with `sudo`.
+    explanation: Correct. Changing an interface needs administrator rights.
+  correct_option: d
+  explanation: Reading interfaces works as any user; changing them needs `sudo`.
+- id: ats154-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the MAC address in ip addr output.
+  source_readings:
+  - sections/section-010/module-30/course-020-mac-and-ip-addresses.md
+  prompt: In the output of `ip addr show lab0`, which line holds the MAC address of lab0?
+  options:
+  - id: a
+    text: The line that starts with `inet`.
+    explanation: That line holds the IPv4 address.
+  - id: b
+    text: The line that starts with `link/ether`, in the value right after it.
+    explanation: Correct. The value after `brd` on the same line is the broadcast address.
+  - id: c
+    text: The line that starts with `inet6`.
+    explanation: That line holds an IPv6 address.
+  - id: d
+    text: The `valid_lft` line.
+    explanation: That line shows how long an address stays valid.
+  correct_option: b
+  explanation: The MAC address follows `link/ether`; `inet` holds IPv4 and `inet6` IPv6 addresses.
+- id: ats154-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a MAC address from an IP address.
+  source_readings:
+  - sections/section-010/module-30/course-020-mac-and-ip-addresses.md
+  prompt: Which statement about MAC and IP addresses is true?
+  options:
+  - id: a
+    text: A MAC address is used across networks, and an IP address only on the local network.
+    explanation: It is the other way round.
+  - id: b
+    text: A host needs only one of them.
+    explanation: 'A host needs both: the IP address names the final receiver, the MAC address the next interface on the local network.'
+  - id: c
+    text: A MAC address belongs to the link layer and works on the local network; an IP address belongs to the internet layer and works across networks.
+    explanation: Correct. Switches use MAC addresses; routers use IP addresses.
+  - id: d
+    text: Both are 32 bits long.
+    explanation: A MAC address has 48 bits; an IPv4 address has 32 bits.
+  correct_option: c
+  explanation: MAC addresses are link layer and local; IP addresses are internet layer and work across networks.
+- id: ats154-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read an IPv4 address and its prefix length.
+  source_readings:
+  - sections/section-010/module-30/course-020-mac-and-ip-addresses.md
+  prompt: '`ip addr` prints `inet 192.168.154.10/24 scope global lab0`. What is the IPv4 address of lab0?'
+  options:
+  - id: a
+    text: '`192.168.154.10`, with `/24` as the prefix length of the local network.'
+    explanation: Correct. The part after the slash describes the network, not the host.
+  - id: b
+    text: '`192.168.154.10/24`, because the slash is part of the address.'
+    explanation: The `/24` is the prefix length, written after the address.
+  - id: c
+    text: '`192.168.154.24`'
+    explanation: The prefix length is not the last number of the address.
+  - id: d
+    text: '`fe80::ff:fe00:154`'
+    explanation: That is the link-local IPv6 address on the `inet6` line.
+  correct_option: a
+  explanation: The address comes before the slash; the prefix length after it describes the local network.
+- id: ats154-010-03-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find the interface of the default route.
+  source_readings:
+  - sections/section-010/module-30/course-020-mac-and-ip-addresses.md
+  prompt: '`ip route show default` prints `default via 10.0.2.2 dev enp0s1 proto dhcp src 10.0.2.15 metric 100`. Which interface does traffic to other networks leave through?'
+  options:
+  - id: a
+    text: '`lo`'
+    explanation: The loopback interface never leaves the host.
+  - id: b
+    text: '`10.0.2.2`'
+    explanation: That is the address of the gateway, not an interface name.
+  - id: c
+    text: '`dhcp`'
+    explanation: '`proto dhcp` says how the host learned the route.'
+  - id: d
+    text: '`enp0s1`'
+    explanation: Correct. The word after `dev` names the interface.
+  correct_option: d
+  explanation: The interface of the default route follows `dev`.

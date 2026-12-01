@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats154-010-01
+course_id: ATS154
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: What A Network Is
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats154-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a host.
+  source_readings:
+  - sections/section-010/module-10/course-010-hosts-and-packets.md
+  prompt: Which description matches a host?
+  options:
+  - id: a
+    text: A device that only passes packets between two networks.
+    explanation: That is a router. A router can be a host too, but the word names its job of joining networks.
+  - id: b
+    text: Any computer that is connected to a network, such as a laptop, a server or a virtual machine.
+    explanation: Correct. A host is any computer on a network, real or virtual.
+  - id: c
+    text: One small block of data that travels across the network.
+    explanation: That is a packet.
+  - id: d
+    text: The number that names a program on a computer.
+    explanation: That is a port.
+  correct_option: b
+  explanation: A host is any computer that is connected to a network, including virtual machines.
+- id: ats154-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe the parts of a packet.
+  source_readings:
+  - sections/section-010/module-10/course-010-hosts-and-packets.md
+  prompt: What does the header of a packet hold?
+  options:
+  - id: a
+    text: The whole file that the sender wants to transfer.
+    explanation: A large file is split over many packets. Each payload holds only one piece.
+  - id: b
+    text: Only the name of the program that sent it.
+    explanation: The header holds addresses and control values; the program name is not part of it.
+  - id: c
+    text: The addresses of the sender and the receiver, plus a few control values.
+    explanation: Correct. The network reads the header to deliver the packet; the payload carries the data.
+  - id: d
+    text: A copy of the routing table of the sender.
+    explanation: A routing table stays on the host. Packets do not carry it.
+  correct_option: c
+  explanation: Each packet has a header with the sender and receiver addresses and control values, and a payload with a piece of the data.
+- id: ats154-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why networks split data into packets.
+  source_readings:
+  - sections/section-010/module-10/course-010-hosts-and-packets.md
+  prompt: Why does a network send a large file as many small packets instead of one big block?
+  options:
+  - id: a
+    text: So that many hosts can share the same cable, and a damaged packet can be sent again on its own.
+    explanation: Correct. Small packets take turns on the cable, and only a lost or damaged packet travels again.
+  - id: b
+    text: Because a packet can only hold one line of text.
+    explanation: A packet holds many bytes. The size limit has nothing to do with lines of text.
+  - id: c
+    text: So that the file is encrypted on the way.
+    explanation: Splitting data into packets does not encrypt it.
+  - id: d
+    text: Because each packet must go to a different receiver.
+    explanation: All packets of the file go to the same receiver, which puts them back together.
+  correct_option: a
+  explanation: Packets let many hosts share one link fairly, and a lost packet costs only one resend.
+- id: ats154-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use ping to test whether a host answers.
+  source_readings:
+  - sections/section-010/module-10/course-010-hosts-and-packets.md
+  prompt: You run `ping -c 3 127.0.0.1` and the last lines say `3 packets transmitted, 3 received, 0% packet loss`. What does this show?
+  options:
+  - id: a
+    text: The host can reach every server on the internet.
+    explanation: The loopback address never leaves the host, so it says nothing about other hosts.
+  - id: b
+    text: A web server listens on port 80.
+    explanation: '`ping` does not use ports and does not test web servers.'
+  - id: c
+    text: Three packets were lost on the way.
+    explanation: 'The line says 0% packet loss: all three came back.'
+  - id: d
+    text: The host answered all three test packets that it sent to itself through the loopback interface.
+    explanation: Correct. `127.0.0.1` is the loopback address, so the packets went out and came back on the same host.
+  correct_option: d
+  explanation: '`-c 3` sends three packets; three replies and 0% loss show that the loopback interface works.'
+- id: ats154-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell a LAN from a WAN.
+  source_readings:
+  - sections/section-010/module-10/course-020-lan-wan-and-the-internet.md
+  prompt: An office has 20 laptops and a printer joined by one switch. What kind of network is this?
+  options:
+  - id: a
+    text: A wide area network (WAN).
+    explanation: A WAN joins networks that are far apart. One office with one switch is a local network.
+  - id: b
+    text: A local area network (LAN).
+    explanation: Correct. A LAN covers one small place and joins its hosts through a switch or Wi-Fi.
+  - id: c
+    text: The internet.
+    explanation: The internet is many independent networks. The office network may connect to it, but it is not the internet.
+  - id: d
+    text: A loopback network.
+    explanation: Loopback is the interface that sends data back to the same host.
+  correct_option: b
+  explanation: A LAN covers one place, such as an office, and its hosts reach each other directly through a switch.
+- id: ats154-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe what a router does.
+  source_readings:
+  - sections/section-010/module-10/course-020-lan-wan-and-the-internet.md
+  prompt: What is the job of a router?
+  options:
+  - id: a
+    text: It joins two or more networks and passes packets from one network to the other.
+    explanation: Correct. A router reads the receiver address of each packet and picks where to send it next.
+  - id: b
+    text: It stores web pages for the hosts of a LAN.
+    explanation: That is a web server or a cache, not a router.
+  - id: c
+    text: It gives each program on a host its own port number.
+    explanation: The operating system of each host handles ports.
+  - id: d
+    text: It joins the hosts inside one LAN and never passes packets to another network.
+    explanation: That describes a switch.
+  correct_option: a
+  explanation: A router joins networks. Each step from one router to the next is a hop.
+- id: ats154-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the default route of a host.
+  source_readings:
+  - sections/section-010/module-10/course-020-lan-wan-and-the-internet.md
+  prompt: A host prints `default via 10.0.2.2 dev enp0s1 proto dhcp src 10.0.2.15 metric 100`. Where does it send a packet for a host on another network?
+  options:
+  - id: a
+    text: Straight to the receiver through the loopback interface.
+    explanation: Loopback never leaves the host.
+  - id: b
+    text: To 10.0.2.15, its own address.
+    explanation: '`src 10.0.2.15` is the source address the host uses, not the gateway.'
+  - id: c
+    text: To the default gateway 10.0.2.2, through the interface enp0s1.
+    explanation: Correct. `via` names the gateway and `dev` the interface the packet leaves through.
+  - id: d
+    text: 'Nowhere: `proto dhcp` means the route is turned off.'
+    explanation: '`proto dhcp` only says that the host learned the route from the network when it started.'
+  correct_option: c
+  explanation: The default route sends every packet without a more specific route to the gateway after `via`, through the interface after `dev`.
+- id: ats154-010-01-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell the roles of client and server apart.
+  source_readings:
+  - sections/section-010/module-10/course-030-clients-and-servers.md
+  prompt: You run `curl http://127.0.0.1:8080/` on a host that also runs a web server on port 8080. Which statement is true?
+  options:
+  - id: a
+    text: The host cannot be a client because it runs a server.
+    explanation: Client and server are roles of programs. One host can run both.
+  - id: b
+    text: '`curl` is the server, because it prints the page.'
+    explanation: '`curl` starts the request, so it is the client.'
+  - id: c
+    text: The request goes to port 80, because web servers always use port 80.
+    explanation: The address names port 8080 after the colon, so the request goes there.
+  - id: d
+    text: '`curl` is the client and sends the request; the web server listens on port 8080 and sends the response.'
+    explanation: Correct. The client starts the conversation; the server listens and answers.
+  correct_option: d
+  explanation: The client starts the conversation; the server listens on an address and a port and answers. One host can play both roles.

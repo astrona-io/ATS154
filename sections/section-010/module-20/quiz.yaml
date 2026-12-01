@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats154-010-02
+course_id: ATS154
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Layers, Simplified
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats154-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the four layers of the TCP/IP model.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-four-layers.md
+  prompt: Which list names the four layers of the TCP/IP model, from the bottom up?
+  options:
+  - id: a
+    text: Physical, data link, network, application.
+    explanation: These are OSI names, and the list misses the transport layer.
+  - id: b
+    text: Link, transport, internet, application.
+    explanation: Transport sits above internet, not below it.
+  - id: c
+    text: Link, internet, transport, application.
+    explanation: Correct. Each layer uses only the layer directly below it.
+  - id: d
+    text: Ethernet, IP, TCP, HTTP.
+    explanation: These are protocols, one example from each layer, not the names of the layers.
+  correct_option: c
+  explanation: 'The TCP/IP model has four layers: link, internet, transport and application.'
+- id: ats154-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Place a protocol in its layer.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-four-layers.md
+  prompt: Which layer does TCP belong to, and what does that layer use to find the right program?
+  options:
+  - id: a
+    text: The transport layer; it finds the program by its port number.
+    explanation: Correct. TCP and UDP deliver data to the program that listens on a port.
+  - id: b
+    text: The internet layer; it finds the program by its IP address.
+    explanation: IP addresses find hosts, not programs, and TCP is not an internet layer protocol.
+  - id: c
+    text: The application layer; it finds the program by its name.
+    explanation: TCP carries application data but is not itself an application protocol.
+  - id: d
+    text: The link layer; it finds the program by its MAC address.
+    explanation: MAC addresses name interfaces on the local network.
+  correct_option: a
+  explanation: TCP and UDP are transport layer protocols, and ports name the programs on a host.
+- id: ats154-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Place ICMP in its layer.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-four-layers.md
+  prompt: '`ping` works, but `curl` to a web server on the same host fails. Which statement is true?'
+  options:
+  - id: a
+    text: The application layer must be fine, because `ping` answered.
+    explanation: '`ping` does not test the application layer at all.'
+  - id: b
+    text: '`ping` uses ICMP on the internet layer, so it proves the host answers, not that a port is open.'
+    explanation: Correct. ICMP checks reachability at the internet layer; ports belong to the transport layer above it.
+  - id: c
+    text: '`ping` uses TCP port 80, so the web server is listening.'
+    explanation: '`ping` uses ICMP, which has no ports.'
+  - id: d
+    text: A working `ping` proves that the link layer is broken.
+    explanation: An answer to `ping` shows the lower layers work.
+  correct_option: b
+  explanation: ICMP belongs to the internet layer, so `ping` can work while a server port is closed.
+- id: ats154-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Match OSI layer numbers to TCP/IP layers.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-four-layers.md
+  prompt: A colleague says a Kubernetes Service is a "layer 4" load balancer. What can it use to forward traffic?
+  options:
+  - id: a
+    text: Only MAC addresses.
+    explanation: MAC addresses are layer 2.
+  - id: b
+    text: The HTTP path and host name of each request.
+    explanation: Reading HTTP requests is layer 7 work.
+  - id: c
+    text: The text of the web page in the response.
+    explanation: No load balancer layer routes by response content.
+  - id: d
+    text: IP addresses and TCP or UDP ports.
+    explanation: 'Correct. OSI layer 4 is the transport layer: ports, on top of the IP addresses of layer 3.'
+  correct_option: d
+  explanation: OSI layer 4 is the transport layer, so a layer 4 load balancer works with IP addresses and ports.
+- id: ats154-010-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain encapsulation.
+  source_readings:
+  - sections/section-010/module-20/course-020-encapsulation.md
+  prompt: On the sending host, what happens to an HTTP request on its way down the layers?
+  options:
+  - id: a
+    text: Each layer puts its own header in front of the data from the layer above.
+    explanation: Correct. TCP adds a header, then IP, then Ethernet, which also adds a trailer.
+  - id: b
+    text: The HTTP request is turned into IP addresses.
+    explanation: The request stays intact as the payload; headers are added around it.
+  - id: c
+    text: Each layer removes the header of the layer above.
+    explanation: Removing headers happens on the receiving host.
+  - id: d
+    text: Only the application layer adds a header; the other layers read it.
+    explanation: Every layer below the application adds its own header.
+  correct_option: a
+  explanation: Encapsulation wraps the data in one header per layer on the way down; the receiver removes them in reverse order.
+- id: ats154-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Label the headers of a packet.
+  source_readings:
+  - sections/section-010/module-20/course-020-encapsulation.md
+  prompt: 'A frame holds, from the outside in: header A with two MAC addresses, header B with two IP addresses and a TTL, header C with ports 51960 and 8080, then `GET / HTTP/1.1`. Which labels are right?'
+  options:
+  - id: a
+    text: 'A: IP, B: TCP, C: Ethernet.'
+    explanation: MAC addresses are in the Ethernet header and ports in the TCP header.
+  - id: b
+    text: 'A: TCP, B: IP, C: HTTP.'
+    explanation: Ports belong to TCP, so C cannot be HTTP, and A holds MAC addresses.
+  - id: c
+    text: 'A: Ethernet (link), B: IP (internet), C: TCP (transport); the text is the application data.'
+    explanation: Correct. The outermost header belongs to the lowest layer.
+  - id: d
+    text: 'A: Ethernet, B: TCP, C: IP.'
+    explanation: IP addresses and a TTL mark the IP header, and ports mark the TCP header.
+  correct_option: c
+  explanation: 'Read a frame from the outside in: Ethernet header (MAC), IP header (IP addresses, TTL), TCP header (ports), then the data.'
+- id: ats154-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Describe what a router changes in a packet.
+  source_readings:
+  - sections/section-010/module-20/course-020-encapsulation.md
+  prompt: A packet crosses two routers on its way from `bridge` to `relay`. What changes at each hop?
+  options:
+  - id: a
+    text: The IP addresses of the sender and the receiver.
+    explanation: IP addresses stay the same end to end, unless a NAT router rewrites them on purpose.
+  - id: b
+    text: The Ethernet header with the MAC addresses, and the TTL is lowered by one.
+    explanation: Correct. Each router unwraps the frame, lowers the TTL and wraps the packet in a new Ethernet header.
+  - id: c
+    text: The TCP ports.
+    explanation: A plain router does not read or change the TCP header.
+  - id: d
+    text: The HTTP request.
+    explanation: Routers never read the application data.
+  correct_option: b
+  explanation: A router reads up to the IP header, lowers the TTL and puts a new Ethernet header around the packet for the next network.
+- id: ats154-010-02-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Match each tool to the layer it shows.
+  source_readings:
+  - sections/section-010/module-20/course-030-layers-on-your-machine.md
+  prompt: Which tool shows the listening ports of the transport layer on a Linux host?
+  options:
+  - id: a
+    text: '`ip link`'
+    explanation: '`ip link` shows interfaces and MAC addresses: the link layer.'
+  - id: b
+    text: '`ip addr`'
+    explanation: '`ip addr` shows IP addresses: the internet layer.'
+  - id: c
+    text: '`curl -v`'
+    explanation: '`curl -v` shows an HTTP request and response: the application layer.'
+  - id: d
+    text: '`ss -tln`'
+    explanation: Correct. `ss` lists sockets; `-t -l -n` shows listening TCP sockets with their ports.
+  correct_option: d
+  explanation: '`ip link` shows the link layer, `ip addr` the internet layer, `ss` the transport layer and `curl -v` the application layer.'
