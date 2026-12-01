@@ -102,7 +102,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: interfaces
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Switch on a network interface with ip link and report its MAC address, its IPv4 address
       and the interface of the default route.
